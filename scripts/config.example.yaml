@@ -1,0 +1,60 @@
+# ============================================
+# Knowledge Base Agent Configuration
+# 配置文件 - 填入你的飞书凭证和知识库范围
+# ============================================
+
+# 必填：飞书连接配置
+feishu:
+  # 飞书开放平台应用 App ID
+  app_id: "cli_xxxxxxxxxxxxxx"
+  
+  # 飞书开放平台应用 App Secret
+  app_secret: "xxxxxxxxxxxxxxxx"
+
+# 知识库来源（至少选一种）
+knowledge_base:
+  # 方式1：飞书云盘文件夹（复制文件夹链接）
+  # 示例：https://your-org.feishu.cn/drive/folder/abc123xyz
+  drive_folder_url: ""
+
+  # 方式2：飞书知识库节点
+  # 从知识库 URL 中提取 space_id 和节点 token
+  wiki_space_id: ""
+  wiki_node_token: ""
+
+  # 方式3：直接指定文档列表（推荐测试用）
+  doc_urls:
+    # - "https://your-org.feishu.cn/docx/xxxxxxxxxxxxxxxx"
+    # - "https://your-org.feishu.cn/docx/yyyyyyyyyyyyyyyy"
+    []
+
+# 向量模型配置
+vector_model:
+  # 中文推荐模型（1024维，语义理解优秀，国内可用 ModelScope 下载）
+  model_name: "BAAI/bge-large-zh-v1.5"
+  
+  # 英文模型（384维，可用 HuggingFace 下载）
+  # model_name: "sentence-transformers/all-MiniLM-L6-v2"
+
+# 扫描配置
+scan:
+  # 扫描最近多少天的文档（默认7天）
+  days: 7
+  
+  # 是否递归扫描子文件夹（默认true）
+  recursive: true
+  
+  # 文档类型过滤（留空则包含所有类型）
+  # 可选：docx, sheet, bitable, mindnote
+  doc_types: []
+
+# 可选：自动更新配置
+auto_update:
+  # 是否启用自动更新
+  enabled: false
+  
+  # 自动更新间隔（小时）
+  interval_hours: 24
+  
+  # 是否在 session 启动时自动扫描
+  scan_on_start: false

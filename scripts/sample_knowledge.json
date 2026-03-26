@@ -1,0 +1,148 @@
+{
+  "entities": [
+    {
+      "type": "Project",
+      "properties": {
+        "name": "用户增长系统",
+        "description": "DAU提升项目，通过算法优化推荐策略",
+        "owner": "产品团队",
+        "status": "进行中",
+        "start_date": "2025-01-01",
+        "target_metrics": "DAU +30%"
+      }
+    },
+    {
+      "type": "Project",
+      "properties": {
+        "name": "数据平台升级",
+        "description": "升级数据管道架构，支持实时分析",
+        "owner": "数据团队",
+        "status": "规划中",
+        "start_date": "2025-03-01"
+      }
+    },
+    {
+      "type": "Document",
+      "properties": {
+        "name": "产品需求文档模板",
+        "description": "标准PRD模板，包含需求背景、目标、非目标、方案设计等章节",
+        "doc_type": "template"
+      }
+    },
+    {
+      "type": "Document",
+      "properties": {
+        "name": "技术方案评审SOP",
+        "description": "技术方案评审的标准流程和检查清单",
+        "doc_type": "sop"
+      }
+    },
+    {
+      "type": "Concept",
+      "properties": {
+        "name": "A/B测试",
+        "description": "通过对照实验比较两个方案效果的数据驱动方法",
+        "category": "数据分析"
+      }
+    },
+    {
+      "type": "Concept",
+      "properties": {
+        "name": "OKR",
+        "description": "Objectives and Key Results，目标与关键结果管理法",
+        "category": "目标管理"
+      }
+    },
+    {
+      "type": "Person",
+      "properties": {
+        "name": "产品总监",
+        "role": "产品负责人",
+        "department": "产品部"
+      }
+    },
+    {
+      "type": "Person",
+      "properties": {
+        "name": "技术负责人",
+        "role": "技术负责人",
+        "department": "研发部"
+      }
+    },
+    {
+      "type": "Metric",
+      "properties": {
+        "name": "DAU",
+        "description": "Daily Active Users，日活跃用户数",
+        "category": "用户指标",
+        "unit": "人"
+      }
+    },
+    {
+      "type": "Metric",
+      "properties": {
+        "name": "留存率",
+        "description": "用户在特定时间后仍然活跃的比例",
+        "category": "用户指标",
+        "unit": "%"
+      }
+    },
+    {
+      "type": "Tool",
+      "properties": {
+        "name": "Jira",
+        "description": "项目管理和缺陷跟踪工具",
+        "category": "项目管理"
+      }
+    },
+    {
+      "type": "Tool",
+      "properties": {
+        "name": "Figma",
+        "description": "协作界面设计工具",
+        "category": "设计工具"
+      }
+    },
+    {
+      "type": "Policy",
+      "properties": {
+        "name": "需求评审流程",
+        "description": "需求必须经过产品、设计、技术三方评审后才能进入开发",
+        "scope": "产品团队"
+      }
+    },
+    {
+      "type": "Policy",
+      "properties": {
+        "name": "代码审查规范",
+        "description": "所有代码必须经过至少一人审查才能合并到主分支",
+        "scope": "研发团队"
+      }
+    },
+    {
+      "type": "Topic",
+      "properties": {
+        "name": "增长黑客",
+        "description": "通过创新思维和数据驱动实现用户和业绩增长的方法论",
+        "category": "增长"
+      }
+    }
+  ],
+  "relations": [
+    {"from": "用户增长系统", "to": "产品需求文档模板", "type": "uses_template"},
+    {"from": "用户增长系统", "to": "数据平台升级", "type": "depends_on"},
+    {"from": "用户增长系统", "to": "A/B测试", "type": "uses_method"},
+    {"from": "用户增长系统", "to": "DAU", "type": "measures"},
+    {"from": "用户增长系统", "to": "留存率", "type": "measures"},
+    {"from": "数据平台升级", "to": "技术负责人", "type": "owned_by"},
+    {"from": "数据平台升级", "to": "技术方案评审SOP", "type": "follows_process"},
+    {"from": "产品需求文档模板", "to": "需求评审流程", "type": "governed_by"},
+    {"from": "产品总监", "to": "用户增长系统", "type": "owns"},
+    {"from": "产品总监", "to": "OKR", "type": "uses_method"},
+    {"from": "技术负责人", "to": "代码审查规范", "type": "enforces"},
+    {"from": "Jira", "to": "用户增长系统", "type": "used_in"},
+    {"from": "Figma", "to": "用户增长系统", "type": "used_in"},
+    {"from": "增长黑客", "to": "A/B测试", "type": "includes"},
+    {"from": "增长黑客", "to": "OKR", "type": "includes"}
+  ]
+}
